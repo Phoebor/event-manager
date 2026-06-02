@@ -1,0 +1,52 @@
+@page "~/Events/{id:guid}/Register"
+@model EventManager.Pages.Events.RegisterModel
+@{
+    ViewData["Title"] = Model.Event is null ? "Event not found" : $"Register for {Model.Event.Name}";
+}
+
+@if (Model.Event is null)
+{
+    <div class="alert alert-warning" role="alert">
+        The requested event does not exist.
+    </div>
+    <a href="/Events" class="btn btn-outline-secondary">Back to Events</a>
+}
+else
+{
+    <h1 class="mb-4">Register for @Model.Event.Name</h1>
+
+    <div class="row">
+        <div class="col-md-6">
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+            <form method="post">
+                <div class="mb-3">
+                    <label asp-for="Name" class="form-label"></label>
+                    <input asp-for="Name" class="form-control" />
+                    <span asp-validation-for="Name" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="PhoneNumber" class="form-label"></label>
+                    <input asp-for="PhoneNumber" class="form-control" placeholder="+12345678901" />
+                    <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Email" class="form-label"></label>
+                    <input asp-for="Email" type="email" class="form-control" />
+                    <span asp-validation-for="Email" class="text-danger"></span>
+                </div>
+
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-primary">Register</button>
+                    <a href="/Events/@Model.Event.Id" class="btn btn-outline-secondary">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+}
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

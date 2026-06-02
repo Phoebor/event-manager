@@ -1,0 +1,52 @@
+@page
+@model EventManager.Pages.Events.IndexModel
+@{
+    ViewData["Title"] = "Events";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="mb-0">Events</h1>
+    @if (User.Identity?.IsAuthenticated == true)
+    {
+        <a href="/Events/Create" class="btn btn-primary">Create event</a>
+    }
+</div>
+
+@if (Model.Events.Count == 0)
+{
+    <p class="text-muted">No events have been created yet.</p>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-striped align-middle">
+            <thead>
+                <tr>
+                    <th scope="col">Name</th>
+                    <th scope="col">Location</th>
+                    <th scope="col">Start time</th>
+                    <th scope="col">End time</th>
+                    <th scope="col"></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var evt in Model.Events)
+                {
+                    <tr>
+                        <td>@evt.Name</td>
+                        <td>@evt.Location</td>
+                        <td>
+                            <time class="js-local-datetime" datetime="@evt.StartTime.ToString("yyyy-MM-ddTHH:mm:ssZ")"></time>
+                        </td>
+                        <td>
+                            <time class="js-local-datetime" datetime="@evt.EndTime.ToString("yyyy-MM-ddTHH:mm:ssZ")"></time>
+                        </td>
+                        <td class="text-end">
+                            <a href="/Events/@evt.Id" class="btn btn-outline-secondary btn-sm">View</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

@@ -1,0 +1,16 @@
+appsettings.Local.json
+
+# Build output
+bin/
+obj/
+
+# Logs
+logs/
+
+# SQLite database files
+*.db
+*.db-shm
+*.db-wal
+
+# AI agents
+.claude

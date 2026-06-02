@@ -1,0 +1,73 @@
+@page "~/Events/{id:guid}"
+@model EventManager.Pages.Events.DetailsModel
+@{
+    ViewData["Title"] = Model.Event?.Name ?? "Event not found";
+}
+
+@if (Model.Event is null)
+{
+    <div class="alert alert-warning" role="alert">
+        The requested event does not exist.
+    </div>
+    <a href="/Events" class="btn btn-outline-secondary">Back to Events</a>
+}
+else
+{
+    <div class="mb-4">
+        <h1>@Model.Event.Name</h1>
+        <p class="text-muted">@Model.Event.Description</p>
+    </div>
+
+    <dl class="row mb-4">
+        <dt class="col-sm-3">Location</dt>
+        <dd class="col-sm-9">@Model.Event.Location</dd>
+
+        <dt class="col-sm-3">Start time</dt>
+        <dd class="col-sm-9">
+            <time class="js-local-datetime" datetime="@Model.Event.StartTime.ToString("yyyy-MM-ddTHH:mm:ssZ")"></time>
+        </dd>
+
+        <dt class="col-sm-3">End time</dt>
+        <dd class="col-sm-9">
+            <time class="js-local-datetime" datetime="@Model.Event.EndTime.ToString("yyyy-MM-ddTHH:mm:ssZ")"></time>
+        </dd>
+    </dl>
+
+    <div class="mb-4">
+        <a href="/Events/@Model.Event.Id/Register" class="btn btn-primary">Register</a>
+        <a href="/Events" class="btn btn-outline-secondary ms-2">Back to Events</a>
+    </div>
+
+    @if (User.Identity?.IsAuthenticated == true)
+    {
+        <h2>Registrations</h2>
+        @if (Model.Event.Registrations.Count == 0)
+        {
+            <p class="text-muted">No registrations yet.</p>
+        }
+        else
+        {
+            <div class="table-responsive">
+                <table class="table table-striped align-middle">
+                    <thead>
+                        <tr>
+                            <th scope="col">Name</th>
+                            <th scope="col">Phone number</th>
+                            <th scope="col">Email address</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var reg in Model.Event.Registrations)
+                        {
+                            <tr>
+                                <td>@reg.Name</td>
+                                <td>@(reg.PhoneNumber ?? "—")</td>
+                                <td>@(reg.Email ?? "—")</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    }
+}
